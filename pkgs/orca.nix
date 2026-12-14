@@ -31,11 +31,11 @@
 
 let
   pname = "orca-app";
-  version = "1.4.279";
+  version = "1.4.309";
 
   src = fetchurl {
     url = "https://github.com/stablyai/orca/releases/download/v${version}/orca-linux.AppImage";
-    hash = "sha256-cqDNX1ywnGmw2ZjKJV3+NapL9/IhRfLSGLkjk8twzVo=";
+    hash = "sha256-ijEl7vicHnbNOUacEwx6kestcK/WgU1wA5dYrVR02iA=";
   };
 
   # Extracted separately so upstream's own desktop entry and icon theme can be
