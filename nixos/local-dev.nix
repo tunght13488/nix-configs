@@ -10,7 +10,7 @@ in
 
   services.resolved = {
     enable = true;
-    domains = [ "~vm.local" ];
+    settings.Resolve.Domains = [ "~vm.local" ];
   };
 
   services.dnsmasq = {

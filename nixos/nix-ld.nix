@@ -40,13 +40,13 @@
     gst_all_1.gst-plugins-base
     gst_all_1.gst-plugins-ugly
     gst_all_1.gstreamer
-    gtk2
+    gtk3
     harfbuzz
     icu
     keyutils.lib
     libGL
     libGLU
-    libappindicator-gtk2
+    libappindicator
     libcaca
     libcanberra
     libcap
@@ -60,7 +60,7 @@
     libjpeg
     libmikmod
     libogg
-    libpng12
+    libpng
     libpulseaudio
     librsvg
     libsamplerate

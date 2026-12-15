@@ -69,7 +69,7 @@ Update `AGENTS.md` to describe the 26.11 convention and its Home Manager module-
 3. Run `nix flake show --no-write-lock-file`, `make os-build`, and `make home-build`. Resolve only observed 26.11 incompatibilities and repeat until both builds pass.
 4. Run `make format` and review the final diff. The agent stops at build validation.
 5. The user runs `make os-boot`, reboots, and confirms GDM and the GNOME default session start. After a successful boot, the user runs `make home`.
-6. Smoke-test Nixvim, Obsidian, `php82.local`, `php83.local`, and MySQL (`systemctl status mysql` and `mysql -e 'SELECT VERSION();'` returning 8.0.x).
+6. Smoke-test Nixvim, Obsidian, `php82.vm.local`, `php83.vm.local`, and MySQL (`systemctl status mysql` and `mysql -e 'SELECT VERSION();'` returning 8.0.x).
 
 If the upgraded system fails to boot or the desktop fails, select the previous generation in GRUB and diagnose from a TTY. If only Home Manager fails after activation, restore its previous generation. Rollback does not require a database migration because this change leaves MySQL on 8.0 and does not alter state versions.
 

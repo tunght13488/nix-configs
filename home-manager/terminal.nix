@@ -120,6 +120,7 @@ in
   programs.fzf.enable = true;
   programs.fzf.enableZshIntegration = true;
   programs.fzf.tmux.enableShellIntegration = true;
+  programs.fzf.historyWidget.command = "";
 
   programs.mcfly.enable = true;
   programs.mcfly.fuzzySearchFactor = 2;

@@ -3,7 +3,7 @@
 
   inputs = {
     # Nixpkgs
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
     # You can access packages and modules from different nixpkgs revs
     # at the same time. Here's a working example:
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
@@ -14,11 +14,11 @@
     # Also see the 'unstable-packages' overlay at 'overlays/default.nix'.
 
     # Home manager
-    home-manager.url = "github:nix-community/home-manager/release-26.05";
+    home-manager.url = "github:nix-community/home-manager/release-26.11";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
     # Nixvim
-    nixvim.url = "github:nix-community/nixvim/nixos-26.05";
+    nixvim.url = "github:nix-community/nixvim/nixos-26.11";
 
     # Additional PHP versions
     phps.url = "github:fossar/nix-phps";
@@ -61,7 +61,19 @@
       # Accessible through 'nix build', 'nix shell', etc
       # phpLib is excluded — it requires the phps overlay and is not a standalone package.
       packages = forAllSystems (
-        system: removeAttrs (import ./pkgs nixpkgs.legacyPackages.${system} system) [ "phpLib" ]
+        system:
+        let
+          pkgs = import nixpkgs {
+            inherit system;
+            overlays = [
+              self.overlays.additions
+              self.overlays.modifications
+              self.overlays.unstable-packages
+              self.overlays.phps
+            ];
+          };
+        in
+        removeAttrs (import ./pkgs pkgs system) [ "phpLib" ]
       );
 
       # Formatter for your nix files, available through 'nix fmt'

@@ -66,7 +66,10 @@ in
     {
       settings = {
         # Enable flakes and new 'nix' command
-        experimental-features = "nix-command flakes";
+        experimental-features = [
+          "nix-command"
+          "flakes"
+        ];
         # Opinionated: disable global registry
         flake-registry = "";
         # Workaround for https://github.com/NixOS/nix/issues/9574
@@ -173,8 +176,8 @@ in
   # services.gnome.core-apps.enable = false;
   # services.gnome.core-developer-tools.enable = false;
   services.gnome.games.enable = false;
-  services.gnome.tracker.enable = false;
-  services.gnome.tracker-miners.enable = false;
+  services.gnome.tinysparql.enable = false;
+  services.gnome.localsearch.enable = false;
   environment.gnome.excludePackages = with pkgs; [
     gnome-tour
     gnome-user-docs
