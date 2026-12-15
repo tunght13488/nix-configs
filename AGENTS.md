@@ -43,7 +43,7 @@ For major NixOS version upgrades (e.g. 25.11 → 26.05), humans use `make os-boo
 
 Flake-based NixOS config for one machine (`nixos-vmware`, user `tung`).
 
-**Flake inputs are pinned to the `26.05` release branches** — `nixos-26.05`, `home-manager/release-26.05`, `nixvim/nixos-26.05`. A separate `nixpkgs-unstable` input is available for bleeding-edge packages via the `pkgs.unstable` overlay (see `overlays/default.nix`). Exception: `nixpkgs-2511` stays pinned to `nixos-25.11` — it supplies `mysql80` (dropped from newer nixpkgs, upstream EOL) for the local dev stack via the `mysql80-packages` overlay.
+**Flake inputs are pinned to the `26.11` release branches** — `nixos-26.11`, `home-manager/release-26.11`, `nixvim/nixos-26.11`. A separate `nixpkgs-unstable` input is available for bleeding-edge packages via the `pkgs.unstable` overlay (see `overlays/default.nix`). Exception: `nixpkgs-2511` stays pinned to `nixos-25.11` — it supplies `mysql80` (dropped from newer nixpkgs, upstream EOL) for the local dev stack via the `mysql80-packages` overlay.
 
 **Standard structure** follows [Misterio77/nix-starter-configs](https://github.com/Misterio77/nix-starter-configs):
 - `pkgs/` — custom packages and shared package helpers (accessible via `nix build .#name` or overlays)
@@ -92,7 +92,7 @@ Centralized PHP configuration uses `phpConfig.*` options defined in `modules/sha
 
 Computed derivations are available via `config.phpConfig._lib.versions.<ver>.*` (in modules) or `pkgs.phpLib <config>` (in devShells).
 
-Local test sites are served by system nginx: `http://php82.local`, `http://php83.local` (hosts entries in `nixos/configuration.nix`).
+Local test sites are served by system nginx: `http://php82.vm.local`, `http://php83.vm.local` (`vm.local` DNS is configured in `nixos/local-dev.nix`).
 
 ## Conventions
 
@@ -111,7 +111,7 @@ Local test sites are served by system nginx: `http://php82.local`, `http://php83
 - SSH uses `~/.1password/agent.sock`; GitHub identity changes belong in `home-manager/ssh.nix`
 - `allowUnfree = true` is active in both layers; `allowUnfreePredicate = _: true` is also active in home-manager (workaround for [home-manager#2942](https://github.com/nix-community/home-manager/issues/2942))
 - **New files must be `git add`ed before nix evaluation can import them**
-- Keep new flake inputs on the 26.05 release branches (matching existing inputs, except `nixpkgs-2511` which must stay on `nixos-25.11`); use `pkgs.unstable` for bleeding-edge packages
+- Keep new flake inputs on the 26.11 release branches (matching existing inputs, except `nixpkgs-2511` which must stay on `nixos-25.11`); use `pkgs.unstable` for bleeding-edge packages
 
 ## Nix Code Style
 
@@ -128,7 +128,7 @@ Local test sites are served by system nginx: `http://php82.local`, `http://php83
 ## Looking Up Home Manager Options
 
 Do NOT guess option names. Verify before use:
-- Module source: `https://github.com/nix-community/home-manager/blob/release-26.05/modules/programs/<name>.nix`
+- Module source: `https://github.com/nix-community/home-manager/blob/release-26.11/modules/programs/<name>.nix`
 - Search docs (large — use targeted query): `https://nix-community.github.io/home-manager/options.xhtml`
 
 ## Shell Aliases (active in this environment)

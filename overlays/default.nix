@@ -92,23 +92,33 @@
           origArgs.extensions { inherit all enabled; }
         );
     });
-    php82 = prev.php82.override (origArgs: {
-      phpAttrsOverrides = attrs: {
-        configureFlags = attrs.configureFlags ++ [
-          "--with-zlib=${final.zlib.dev}"
-          "--with-zip"
-        ];
-        buildInputs = attrs.buildInputs ++ [
-          final.zlib
-          final.libzip
-        ];
-      };
-      extensions =
-        { all, enabled, ... }:
-        builtins.filter (ext: ext != all.zlib && ext != all.zip) (
-          origArgs.extensions { inherit all enabled; }
-        );
-    });
+    # 26.11 marks php82 EOL and removed it from nixpkgs; keep PHP 8.2 from
+    # the pinned 25.11 input for the local sites, prbot, and CLI wrappers.
+    php82 =
+      let
+        p2511 = import inputs.nixpkgs-2511 {
+          system = final.stdenv.hostPlatform.system;
+        };
+        zlib = p2511.zlib;
+        libzip = p2511.libzip.override { withOpenssl = true; };
+      in
+      p2511.php82.override (origArgs: {
+        phpAttrsOverrides = attrs: {
+          configureFlags = attrs.configureFlags ++ [
+            "--with-zlib=${zlib.dev}"
+            "--with-zip"
+          ];
+          buildInputs = attrs.buildInputs ++ [
+            zlib
+            libzip
+          ];
+        };
+        extensions =
+          { all, enabled, ... }:
+          builtins.filter (ext: ext != all.zlib && ext != all.zip) (
+            origArgs.extensions { inherit all enabled; }
+          );
+      });
   };
 
   # When applied, the unstable nixpkgs set (declared in the flake inputs) will
@@ -145,5 +155,9 @@
 
   # PHP versions from https://github.com/fossar/nix-phps
   # Provides pkgs.php82, pkgs.php83, etc.
-  phps = inputs.phps.overlays.default;
+  # The pinned nix-phps revision derives its php82 from nixpkgs' php82,
+  # which 26.11 removed; drop that attribute so modifications' 25.11-backed
+  # php82 is used instead.
+  phps = final: prev:
+    removeAttrs (inputs.phps.overlays.default final prev) [ "php82" ];
 }

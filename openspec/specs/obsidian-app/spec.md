@@ -8,7 +8,7 @@ Defines how the Obsidian desktop app is sourced, versioned, installed, and integ
 
 ### Requirement: Obsidian is sourced from the official upstream AppImage
 
-The configuration SHALL provide Obsidian through a custom package that wraps the official Obsidian AppImage from the `obsidianmd/obsidian-releases` GitHub releases, using `appimageTools.wrapType2` from the pinned `nixos-26.05` nixpkgs input. The change SHALL NOT use the nixpkgs `obsidian` package (which builds from a source tarball and lags upstream) and SHALL NOT source Obsidian from `pkgs.unstable`.
+The configuration SHALL provide Obsidian through a custom package that wraps the official Obsidian AppImage from the `obsidianmd/obsidian-releases` GitHub releases, using `appimageTools.wrapType2` from the primary stable nixpkgs input. The change SHALL NOT use the nixpkgs `obsidian` package (which builds from a source tarball and lags upstream) and SHALL NOT source Obsidian from `pkgs.unstable`.
 
 #### Scenario: Package source is the official AppImage
 
