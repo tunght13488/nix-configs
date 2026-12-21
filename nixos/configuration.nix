@@ -28,6 +28,7 @@ in
     ./nix-ld.nix
     ./agenix.nix
     ./postgres.nix
+    ./redis.nix
     ./litellm.nix
     ./tailscale.nix
   ];

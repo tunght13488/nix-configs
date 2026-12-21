@@ -2,8 +2,8 @@
 
 ## 1. Service configuration
 
-- [ ] 1.1 Create `nixos/redis.nix` enabling `services.redis.servers.""` (module defaults kept: loopback bind, port 6379, unix socket, RDB save) plus `environment.systemPackages = [ pkgs.redis ]` for `redis-cli`; include a header comment stating purpose and consumers, then `git add nixos/redis.nix` so nix evaluation can import it
-- [ ] 1.2 Add `./redis.nix` to the imports in `nixos/configuration.nix` and verify `make os-build` succeeds
+- [x] 1.1 Create `nixos/redis.nix` enabling `services.redis.servers.""` (module defaults kept: loopback bind, port 6379, unix socket, RDB save) plus `environment.systemPackages = [ pkgs.redis ]` for `redis-cli`; include a header comment stating purpose and consumers, then `git add nixos/redis.nix` so nix evaluation can import it
+- [x] 1.2 Add `./redis.nix` to the imports in `nixos/configuration.nix` and verify `make os-build` succeeds
 
 ## 2. Activation and verification
 
