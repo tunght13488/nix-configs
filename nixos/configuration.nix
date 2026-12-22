@@ -231,6 +231,7 @@ in
     nixpkgs-fmt
     stow
     tree
+    openssl
     home-manager
     v82.versionedPkg
     v82.composerVersionedPkg
