@@ -15,4 +15,4 @@ The Home Manager configuration SHALL provide the `secret-tool` executable on `PA
 
 #### Scenario: Command runs without accessing a keyring
 - **WHEN** `tung` runs `secret-tool --help`
-- **THEN** the command prints usage information and exits with status 0 without requiring a Secret Service backend
+- **THEN** the command prints usage information and exits with status 2 without requiring a Secret Service backend
