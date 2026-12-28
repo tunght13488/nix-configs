@@ -72,6 +72,7 @@
     monaspace
     nerd-fonts.monaspace
     httpie
+    libsecret
     gnumake
     unstable.jetbrains-toolbox
     mycli
