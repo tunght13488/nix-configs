@@ -152,17 +152,6 @@
           prbot = mkSystemPhpShell "82";
           # admin_ci3 (v3) — PHP 8.3
           # v3 = mkSystemPhpShell "83";
-          # fc-es-starter-pack — Java 8, Maven 3.6.3 (nixpkgs only ships latest Maven;
-          # override version/hash to pin 3.6.3)
-          fc-es-starter-pack = pkgs.mkShell {
-            buildInputs = [
-              pkgs.jdk8
-              pkgs.maven363
-              pkgs.nodejs
-              pkgs.jq
-            ];
-            JAVA_HOME = "${pkgs.jdk8}";
-          };
           # fc-omx — Node 22 and Yarn, matching package.json engines.node = 22.*
           fc-omx = pkgs.mkShell {
             buildInputs = [
