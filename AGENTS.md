@@ -89,7 +89,7 @@ Centralized PHP configuration uses `phpConfig.*` options defined in `modules/sha
 
 Computed derivations are available via `config.phpConfig._lib.versions.<ver>.*` (in modules) or `pkgs.phpLib <config>` (in devShells).
 
-Local test sites are served by system nginx: `http://php82.vm.local`, `http://php83.vm.local` (`vm.local` DNS is configured in `nixos/local-dev.nix`).
+Local test sites are served by system nginx: `http://php82.vm.local`, `http://php83.vm.local`, and `https://omx.vm.local`, which serves the local OMS frontend bundle from `/home/tung/code/fc-omx/oms_frontend_main/omx-component-sdk/dist` (`vm.local` DNS is configured in `nixos/local-dev.nix`).
 
 ## Conventions
 
