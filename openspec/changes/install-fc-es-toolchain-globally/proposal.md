@@ -9,7 +9,7 @@ The four tools are in fact already installed globally by home-manager and resolv
 ## What Changes
 
 - Remove the `fc-es-starter-pack` devShell (and its explanatory comment) from `devShells` in `flake.nix`.
-- Remove the `fc-es-starter-pack` row from the dev-shell table in `AGENTS.md`, so the docs stop advertising a shell that no longer exists.
+- Remove the `fc-es-starter-pack` row from the dev-shell table in `AGENTS.md`, along with two other rows that are already stale — `middleware` and `v3` are commented out in `flake.nix` and not exposed — so the table lists only the shells the flake actually exposes (`prbot`, `fc-omx`). Trim the section's "PHP/Java/Node" phrase to "PHP/Node" for the same reason.
 - Treat the existing home-manager install as the toolchain's source of truth: `jdk8` (hiPrio), `maven363`, `nodejs` in `home.packages`, `JAVA_HOME` in `home.sessionVariables`, `jq` via `programs.jq.enable`. No duplicate `jq` entry in `home.packages`, no new module, no overlay, no new package.
 - **BREAKING** for the project directory: `/home/tung/code/fc-es-starter-pack/.envrc` points at the removed shell and will fail to load once it is gone. That file is outside this repository, so it is not edited here; removing or repointing it is a human step.
 - Not changed: `pkgs/maven363.nix` (the 3.6.3 pin), the `prbot` and `fc-omx` devShells, overlays, flake inputs, and any NixOS-level configuration.
@@ -29,7 +29,7 @@ Assumption recorded rather than asked: "instead of nix shell" is read as removin
 ## Impact
 
 - `flake.nix`: `devShells` loses one entry; `nix flake show --no-write-lock-file` no longer lists `fc-es-starter-pack`.
-- `AGENTS.md`: one table row removed from the dev-shell list.
+- `AGENTS.md`: three table rows removed from the dev-shell list (`fc-es-starter-pack`, plus stale `middleware` and `v3`) and the section intro trimmed to the shells that remain.
 - `home-manager/home.nix` and `home-manager/terminal.nix`: unchanged; this change verifies them rather than editing them.
 - `openspec/specs/pi-box-templates/spec.md`: one requirement reworded through this change's delta spec.
 - Outside this repository: `/home/tung/code/fc-es-starter-pack/.envrc` must be removed or repointed by the user, otherwise direnv errors in that directory.

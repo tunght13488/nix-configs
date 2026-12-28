@@ -64,14 +64,11 @@ Plus `inputs.self.homeManagerModules.ngrok`, `inputs.self.homeManagerModules.php
 
 ## Dev Shells (local projects via direnv)
 
-`flake.nix` exposes `devShells.x86_64-linux` for project-local PHP/Java/Node envs:
+`flake.nix` exposes `devShells.x86_64-linux` for project-local PHP/Node envs:
 
 | Shell | Stack |
 |-------|-------|
-| `middleware` | PHP 8.3 + Composer |
 | `prbot` | PHP 8.2 + Composer |
-| `v3` | PHP 8.3 + Composer |
-| `fc-es-starter-pack` | JDK 8 + Maven 3.6.3 + Node.js |
 | `fc-omx` | Node 22 + Yarn |
 
 To add a project: add a shell in `flake.nix`, then in the project root: `use flake /home/tung/code/nix-configs#<shell-name>` in `.envrc`, then `direnv allow`.

@@ -33,7 +33,7 @@ See proposal.md - Why. Current state that shapes the approach:
 1. **Delete the devShell instead of keeping it as a fallback.** Alternative: keep it for a reproducible per-project pin — rejected, because the profile already resolves the identical derivations and a second copy only invites drift. Flip condition: if a project-scoped pin is wanted again, re-add a shell in its own change.
 2. **Add nothing to the profile.** `jq` already comes from `programs.jq.enable`; adding `jq` to `home.packages` would duplicate it. Verified on this host: `java -version` 1.8.0_514, `mvn -v` Apache Maven 3.6.3 on that JDK, `node --version` v24.22.3, `jq` under `~/.nix-profile/bin`, `JAVA_HOME` set.
 3. **Keep Node.js at the default `pkgs.nodejs`.** The removed shell used the same default attribute, so parity holds and no version pin is introduced.
-4. **Docs: remove the `AGENTS.md` table row only.** No new prose section about a global toolchain; the `java8` pi-box row stays accurate because the template still grants `~/.m2`.
+4. **Docs: make the `AGENTS.md` table match the flake.** Remove the `fc-es-starter-pack` row and the two rows already stale before this change (`middleware` and `v3` are commented out in `flake.nix`, so `nix flake show` lists only `prbot` and `fc-omx`), and trim the intro phrase to "PHP/Node". No new prose section about a global toolchain; the `java8` pi-box row stays accurate because the template still grants `~/.m2`.
 5. **pi-box: no profile or template change.** The base already grants `/nix` and rebuilds PATH from store-resolved host entries, so the global `java`, `mvn`, `node` and `jq` resolve inside a `java8` sandbox. Only the spec wording changes, via `specs/pi-box-templates/spec.md`.
 6. **The project `.envrc` is a human step.** Editing files outside this repository is out of scope; tasks state explicitly that the user must delete or repoint it, because direnv in that directory fails once the shell attribute is gone.
 
@@ -46,12 +46,12 @@ See proposal.md - Why. Current state that shapes the approach:
 
 ## Migration Plan
 
-1. Delete the `fc-es-starter-pack` attribute and its comment from `devShells` in `flake.nix`; delete the `fc-es-starter-pack` row from the dev-shell table in `AGENTS.md`.
+1. Delete the `fc-es-starter-pack` attribute and its comment from `devShells` in `flake.nix`; delete the `fc-es-starter-pack`, `middleware` and `v3` rows from the dev-shell table in `AGENTS.md` and trim the section intro to "PHP/Node".
 2. `make format` (only `flake.nix` is a Nix file).
 3. `nix flake show --no-write-lock-file` — no `fc-es-starter-pack` devShell, no evaluation errors.
 4. `make home-build` — the home configuration still evaluates and builds, unchanged.
 5. Human: `make home`, delete or repoint the project `.envrc`, then verify `java -version`, `mvn -v`, `node --version` and `jq --version` in a plain shell and inside the OMS project directory.
-6. Rollback: restore the devShell attribute and the `AGENTS.md` row; nothing else was changed.
+6. Rollback: restore the devShell attribute and the `AGENTS.md` rows; nothing else was changed.
 
 ## Open Questions
 

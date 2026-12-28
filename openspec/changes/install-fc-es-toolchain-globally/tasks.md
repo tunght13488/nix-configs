@@ -2,18 +2,18 @@
 
 ## 1. Remove the OMS devShell from the flake
 
-- [ ] 1.1 Delete the `fc-es-starter-pack` attribute and its explanatory comment from `devShells` in `flake.nix`; verify `rg -n 'fc-es-starter-pack' flake.nix` prints nothing and `git diff flake.nix` shows only that deletion, with the `prbot` and `fc-omx` shells untouched.
-- [ ] 1.2 Run `nix flake show --no-write-lock-file`; verify it evaluates without errors and no longer lists `devShells.*.fc-es-starter-pack`, while `prbot` and `fc-omx` are still listed.
+- [x] 1.1 Delete the `fc-es-starter-pack` attribute and its explanatory comment from `devShells` in `flake.nix`; verify `rg -n 'fc-es-starter-pack' flake.nix` prints nothing and `git diff flake.nix` shows only that deletion, with the `prbot` and `fc-omx` shells untouched.
+- [x] 1.2 Run `nix flake show --no-write-lock-file`; verify it evaluates without errors and no longer lists `devShells.*.fc-es-starter-pack`, while `prbot` and `fc-omx` are still listed.
 
 ## 2. Update the dev-shell documentation
 
-- [ ] 2.1 Remove the `fc-es-starter-pack` row from the dev-shell table in `AGENTS.md`; verify `rg -n 'fc-es-starter-pack' AGENTS.md` prints nothing and every remaining row names a shell that `nix flake show --no-write-lock-file` lists.
+- [x] 2.1 Remove the `fc-es-starter-pack` row and the two already-stale rows (`middleware`, `v3` — commented out in `flake.nix`) from the dev-shell table in `AGENTS.md`, and trim the section intro to "PHP/Node"; verify `rg -n 'fc-es-starter-pack' AGENTS.md` prints nothing and every remaining row names a shell that `nix flake show --no-write-lock-file` lists.
 
 ## 3. Verify the global toolchain
 
-- [ ] 3.1 Confirm the user profile already provides the toolchain with no devShell: `command -v java mvn node jq` resolves all four under the user profile, `java -version` reports a 1.8 JDK, `mvn -v` reports Apache Maven 3.6.3 on that JDK, `node --version` and `jq --version` print versions, and `JAVA_HOME` is non-empty and points at the same JDK.
-- [ ] 3.2 Confirm no in-repo consumer of the removed shell remains: `rg -n 'fc-es-starter-pack' --hidden -g '!openwiki' -g '!openspec' .` prints nothing (OpenWiki pages are generated; archived changes are history).
-- [ ] 3.3 Run `make format` and `make home-build`; verify `git diff --stat` lists only `flake.nix` and `AGENTS.md`, and the home configuration evaluates and builds without errors.
+- [x] 3.1 Confirm the user profile already provides the toolchain with no devShell: `command -v java mvn node jq` resolves all four under the user profile, `java -version` reports a 1.8 JDK, `mvn -v` reports Apache Maven 3.6.3 on that JDK, `node --version` and `jq --version` print versions, and `JAVA_HOME` is non-empty and points at the same JDK.
+- [x] 3.2 Confirm no in-repo consumer of the removed shell remains: `rg -n 'fc-es-starter-pack' --hidden -g '!openwiki' -g '!openspec' .` prints nothing (OpenWiki pages are generated; archived changes are history).
+- [x] 3.3 Run `make format` and `make home-build`; verify `git diff --stat` lists only `flake.nix` and `AGENTS.md`, and the home configuration evaluates and builds without errors.
 
 ## Workflow follow-up
 
