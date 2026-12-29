@@ -22,13 +22,13 @@
 }:
 
 let
-  version = "0.1.21";
+  version = "0.1.23";
 
   src = fetchFromGitHub {
     owner = "herdrdev";
     repo = "herdr-core";
-    rev = "1b0393f80c35b1dae34f37934d33d0144a8fc8d7"; # v0.1.21
-    hash = "sha256-sKO8RNlz8lEc0ZUED/VKqIxPmzGxEfMMJjj9V0H0CM4=";
+    rev = "d21484342a1431b018f41e753b328ad049983649"; # v0.1.23
+    hash = "sha256-WIVxDba9IIr4sjIxJLrMcz2fAwVrvG6BWJgsSL6vJnM=";
     fetchSubmodules = true;
   };
 

@@ -18,15 +18,15 @@
 }:
 
 let
-  version = "0.1.16";
+  version = "0.1.21";
   target = {
     "x86_64-linux" = {
       arch = "x86_64";
-      hash = "sha256-KC0mMhlrI4IGz+Zr+2HA+vKZyhyRhDvQdlIbvjZXEhY=";
+      hash = "sha256-vNUFWyMJJozdnn+ktt36Pjq8XG/7Ez3L5hzqRKSlHTU=";
     };
     "aarch64-linux" = {
       arch = "aarch64";
-      hash = "sha256-7+708XWbDokA8gXCwisUKHoRL4dEBlObTqGzviS3NjE=";
+      hash = "sha256-z19gdynL0qZxQs7q37CAbO8HxzZ+TofcOADlPvuLv6I=";
     };
   }.${stdenv.hostPlatform.system};
 
@@ -37,7 +37,7 @@ let
 
   agentGuide = fetchurl {
     url = "https://raw.githubusercontent.com/herdrdev/herdr-app/v${version}/defaults/AGENTS.md";
-    hash = "sha256-HiO6lu9E+1iMHf2DkvXLIyvI4Q02dys4YzGRic4zwsU=";
+    hash = "sha256-gmTRQc97HSH8dQVnZl8FB8PgtrLBCZMhtGtNoISEOSU=";
   };
 in
 assert lib.versionAtLeast herdrCore.version "0.1.11";

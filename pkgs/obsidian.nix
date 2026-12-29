@@ -21,11 +21,11 @@
 
 let
   pname = "obsidian";
-  version = "1.14.4";
+  version = "1.16.2";
 
   src = fetchurl {
     url = "https://github.com/obsidianmd/obsidian-releases/releases/download/v${version}/Obsidian-${version}.AppImage";
-    hash = "sha256-Y2Ldvu7rt7vMtI+uAJVyzyKE75L1yRnBMyq6SN5v/qo=";
+    hash = "sha256-+GSrwMgkl7FIe6dk8bUzK+sWc803zrdslI9NcfxzuLU=";
   };
 
   # Extracted separately so upstream's desktop file and icon theme can be

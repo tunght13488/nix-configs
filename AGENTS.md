@@ -143,7 +143,7 @@ Do not use `command ls` etc. — it triggers repeated approval prompts. Run alia
 never sees `~/.aws`, `~/.ssh`, or the 1Password socket. Nono enforces the grant set with the
 kernel (Landlock), so ungranted paths are unreadable rather than merely unmounted. Installed
 by `home-manager/pi-sandbox.nix`; the wrapper is `home-manager/pi-box.sh`. Nono itself is a
-pinned upstream release (see `pkgs/nono.nix`, currently 0.82.0) and is on `PATH` as `nono`.
+pinned upstream release (see `pkgs/nono.nix`, currently 0.84.0) and is on `PATH` as `nono`.
 
 ```bash
 pi-box                    # start Pi in the current directory's sandbox

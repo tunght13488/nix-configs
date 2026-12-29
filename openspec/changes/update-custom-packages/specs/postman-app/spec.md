@@ -42,3 +42,15 @@ The version pin SHALL be delivered entirely through the `unstable-packages` over
 
 - **WHEN** the override is in place and `make home-build` is run
 - **THEN** `unstable.zed-editor`, `unstable.uv`, and `unstable.openspec` resolve to the same derivations as before the change
+
+## ADDED Requirements
+
+### Requirement: Postman fixup skips non-ELF bundled files
+
+The `unstable.postman` package SHALL restrict its patchelf fixup to ELF files so bundled helper scripts remain intact and the derivation builds successfully.
+
+#### Scenario: Bundled shell helper does not fail fixup
+
+- **WHEN** the `unstable.postman` derivation builds on x86_64-linux
+- **THEN** its patchelf fixup skips the non-ELF `share/postman/resources/data/postman-cli/bin/postman` helper
+- **THEN** the package builds successfully and preserves the helper script
