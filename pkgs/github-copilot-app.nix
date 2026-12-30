@@ -24,11 +24,11 @@
 
 let
   pname = "github-copilot-app";
-  version = "1.5.0";
+  version = "1.8.0";
 
   src = fetchurl {
     url = "https://github.com/github/app/releases/download/v${version}/GitHub-Copilot-linux-x64.AppImage";
-    hash = "sha256-sq+RFAsMjL5cSAfwcG3KGHVpvJ2YW5PnkeHEoFf7t+c=";
+    hash = "sha256-cJn8DiBIyr1kIMhO0x7Y5cdsqFtaDwnO68C4oO5k6iA=";
   };
 
   # Extracted separately so upstream's own launcher entry and icon theme can be

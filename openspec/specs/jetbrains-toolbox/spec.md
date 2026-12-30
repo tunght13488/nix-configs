@@ -19,8 +19,8 @@ The home-manager configuration SHALL provide `jetbrains-toolbox` through `pkgs.u
 #### Scenario: Resolved version tracks a current upstream build
 
 - **WHEN** the `unstable.jetbrains-toolbox` derivation is evaluated
-- **THEN** its version is `3.9.0.88839`
-- **THEN** `jetbrains-toolbox --version` prints `3.9.0.88839`
+- **THEN** its version is `3.10.2.90612`
+- **THEN** `jetbrains-toolbox --version` prints `3.10.2.90612`
 
 #### Scenario: Source download uses a working JetBrains host
 
@@ -40,7 +40,7 @@ The version pin SHALL be delivered entirely by the `unstable-packages` overlay a
 #### Scenario: Other unstable packages are unaffected
 
 - **WHEN** the change is applied
-- **THEN** `unstable.postman`, `unstable.zed-editor`, `unstable.uv`, and `unstable.openspec` resolve to the same derivations as before the change
+- **THEN** `unstable.zed-editor`, `unstable.uv`, and `unstable.openspec` resolve to the same derivations as before the change
 
 ### Requirement: JetBrains IDEs remain Toolbox-managed and out of scope
 

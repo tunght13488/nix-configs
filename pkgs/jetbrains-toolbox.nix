@@ -1,11 +1,8 @@
 # JetBrains Toolbox, pinned in-repo.
 #
-# nixpkgs' own package (nixpkgs-unstable 3.6.2.85969) fetches from
-# download-cdn.jetbrains.com, which now answers 404 for old releases; JetBrains
-# serves them from download.jetbrains.com instead, and nixpkgs only switched
-# hosts after the revision pinned in flake.lock. nixpkgs master carries 3.9.0,
-# nixos-unstable still 3.8.1, so the version and host are pinned here until the
-# unstable input catches up (then delete this file and its overlay entry).
+# The pinned nixpkgs-unstable input carries 3.10.0.90010 while upstream ships
+# 3.10.2.90612, so the version is pinned here until the unstable input catches
+# up (then delete this file and its overlay entry).
 #
 # Wired in overlays/default.nix as `unstable.jetbrains-toolbox`; that is what
 # home-manager/home.nix installs, so no consumer changes when this bumps.
@@ -25,11 +22,11 @@
 
 let
   pname = "jetbrains-toolbox";
-  version = "3.9.0.88839";
+  version = "3.10.2.90612";
 
   src = fetchzip {
     url = "https://download.jetbrains.com/toolbox/${pname}-${version}.tar.gz";
-    hash = "sha256-Nqov5++wuLy4r08N6inyBmdr9eTdQknrc1AFf0jywTs=";
+    hash = "sha256-dBfE4k9XuiuNa7+drXvSehuU/svvffYV0qFyhWXNByM=";
   };
 
   meta = {

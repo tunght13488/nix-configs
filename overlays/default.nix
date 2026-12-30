@@ -128,20 +128,26 @@
       system = final.stdenv.hostPlatform.system;
       config.allowUnfree = true;
     }).extend (final': prev': {
-      # Override postman to latest upstream version because the nixpkgs
-      # postman package lags at 11.94.0 (no 12.x PR on nixos-unstable).
+      # Override postman to latest upstream version because the pinned
+      # nixpkgs-unstable carries 12.20.1 while upstream ships 12.42.3.
       postman = prev'.postman.overrideAttrs (old: {
-        version = "12.20.4";
+        version = "12.42.3";
         src = final'.fetchurl {
-          name = "postman-12.20.4.tar.gz";
-          url = "https://dl.pstmn.io/download/version/12.20.4/linux64";
-          hash = "sha256-r8UNaNTtd1laBxBhEEnNBm/bKx6PuXNRIGQ86fw2zxw=";
+          name = "postman-12.42.3.tar.gz";
+          url = "https://dl.pstmn.io/download/version/12.42.3/linux64";
+          hash = "sha256-O9Y9iKcl7viqep/94znaGKOvSQWuZ17tTrNN6yDZRTQ=";
         };
+        # 12.42.3 bundles a shell script named `postman`; only run patchelf
+        # on ELF files so the fixup loop skips it.
+        postFixup = builtins.replaceStrings
+          [ "for file in $(find $out/share/postman -type f \\( -name \\*.node -o -name postman -o -name \\*.so\\* \\) ); do\n" ]
+          [ "for file in $(find $out/share/postman -type f \\( -name \\*.node -o -name postman -o -name \\*.so\\* \\) ); do\n    patchelf --print-rpath \"$file\" >/dev/null 2>&1 || continue\n" ]
+          old.postFixup;
       });
 
-      # Latest Toolbox (3.9.0) is only on nixpkgs master; the pinned unstable
-      # revision still fetches 3.6.2 from a host that now 404s it. See
-      # pkgs/jetbrains-toolbox.nix for the pin and its update steps.
+      # Upstream ships 3.10.2.90612 while the pinned unstable input carries
+      # 3.10.0.90010. See pkgs/jetbrains-toolbox.nix for the pin and its
+      # update steps.
       jetbrains-toolbox = final'.callPackage ../pkgs/jetbrains-toolbox.nix { };
     });
   };

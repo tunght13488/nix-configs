@@ -23,11 +23,11 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "nono";
-  version = "0.82.0";
+  version = "0.84.0";
 
   src = fetchurl {
     url = "https://github.com/nolabs-ai/nono/releases/download/v${finalAttrs.version}/nono-v${finalAttrs.version}-x86_64-unknown-linux-musl.tar.gz";
-    hash = "sha256-LYE4TZAlx/+cnim49eg9OcxnObo3uooMUP5QzupGU94=";
+    hash = "sha256-9yZrhZ3DxYVniHgsTrvl0rq9m4HDrKxgVoYzuukcGWo=";
   };
 
   # The archive is a single flat file, so stdenv's source-root auto-detection
